@@ -1,0 +1,45 @@
+{
+  "serial_port": "/dev/ttyACM0",
+  "baud": 115200,
+  "bot_name": "Loki-Wio-Client",
+  "bot_wide_cooldown": 15,
+  "debug": false,
+  "channels": [
+    {
+      "index": 2,
+      "name": "#test",
+      "enabled": true,
+      "listen_only": false,
+      "triggers": ["test", "testing", "ping", "comms check", "radio check"],
+      "max_hops": 12,
+      "user_cooldown": 1,
+      "channel_cooldown": 1,
+      "log_messages": true,
+      "response_template": "@[{sender}] ACK from west #mckinney / #mckinney-test | SNR:{snr} | RSSI:{rssi} | Hops:{hops} | {time}"
+    },
+    {
+      "index": 4,
+      "name": "#mckinney-test",
+      "enabled": true,
+      "listen_only": false,
+      "triggers": ["test", "testing", "ping", "comms check", "radio check"],
+      "max_hops": 13,
+      "user_cooldown": 1,
+      "channel_cooldown": 1,
+      "log_messages": true,
+      "response_template": "@[{sender}] ACK from west #mckinney / #mckinney-test | SNR:{snr} | RSSI:{rssi} | Hops:{hops} | {time}"
+    },
+    {
+      "index": 5,
+      "name": "#jays-test",
+      "enabled": true,
+      "listen_only": false,
+      "triggers": ["test", "testing", "ping", "comms check", "radio check"],
+      "max_hops": 13,
+      "user_cooldown": 1,
+      "channel_cooldown": 1,
+      "log_messages": true,
+      "response_template": "@[{sender}] ACK from west #mckinney / #mckinney-test | SNR:{snr} | RSSI:{rssi} | Hops:{hops} | {time}"
+    }
+  ]
+}

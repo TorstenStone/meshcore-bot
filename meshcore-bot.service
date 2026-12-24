@@ -1,0 +1,31 @@
+[Unit]
+Description=MeshCore Automatic Test Responder (self-healing)
+After=local-fs.target
+
+[Service]
+Type=simple
+User=__BOT_USER__
+SupplementaryGroups=dialout
+WorkingDirectory=__BOT_HOME__/meshcore-bot
+ExecStart=__BOT_HOME__/meshcore-bot/venv/bin/python -u __BOT_HOME__/meshcore-bot/testbot.py
+Environment=PYTHONUNBUFFERED=1
+Environment=MESHCORE_PORT=/dev/ttyACM0
+Environment=CHANNEL_IDX=1
+Environment=BOT_NAME=McKinney-TestBot
+Environment=MAX_HOPS=2
+Environment=USER_COOLDOWN=60
+Environment=GLOBAL_COOLDOWN=15
+Environment=MESHCORE_DEBUG=0
+Restart=always
+RestartSec=10s
+RestartPreventExitStatus=78
+WatchdogSec=90s
+NotifyAccess=main
+TimeoutStopSec=45s
+NoNewPrivileges=yes
+PrivateTmp=yes
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
